@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1a1210">
+  <title>天心阁 · 长沙古城楼晚照</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="scene" aria-label="长沙天心阁三维场景"></canvas>
+
+  <div id="loading" class="loading">
+    <div class="loading-inner">
+      <div class="seal">天心</div>
+      <h1>天心阁</h1>
+      <p>长沙古城楼 · 明城垣晚照</p>
+      <div class="loading-bar"><i id="loadingFill"></i></div>
+      <span id="loadingText">正在铺设青石与城砖…</span>
+    </div>
+  </div>
+
+  <header class="brand">
+    <div class="brand-seal">天心</div>
+    <div class="brand-copy">
+      <h1>天心阁</h1>
+      <p>长沙古城楼 · 明城垣晚照</p>
+    </div>
+  </header>
+
+  <aside class="controls" aria-label="场景控制">
+    <div class="control-row">
+      <label for="duskRange">暮色</label>
+      <input id="duskRange" type="range" min="0" max="100" value="12" step="1">
+      <output id="duskOut">12%</output>
+    </div>
+    <div class="control-buttons">
+      <button id="btnDuskAuto" type="button" class="ghost">自动暮色</button>
+      <button id="btnReset" type="button" class="ghost">重置视角</button>
+      <button id="btnInfo" type="button" class="ghost">尺寸依据</button>
+    </div>
+  </aside>
+
+  <div class="hint" id="hint">
+    <span class="hint-dot"></span>
+    <span>拖拽环绕 · 滚轮缩放 · 点击阁门入内</span>
+  </div>
+
+  <div class="stats" id="stats">三角面 0 / 120,000</div>
+
+  <div class="door-tip" id="doorTip">点击阁门 · 入一层</div>
+
+  <div class="interior-bar" id="interiorBar" hidden>
+    <span class="interior-title">一层内景 · 天心阁</span>
+    <span class="interior-sub">拖拽环视 · 滚轮远近</span>
+    <button id="btnExit" type="button">返回外观</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <section class="info-panel" id="infoPanel" hidden>
+    <button id="btnInfoClose" class="info-close" type="button" aria-label="关闭">×</button>
+    <p class="info-kicker">DIMENSION NOTES</p>
+    <h2>尺寸与形制依据</h2>
+    <dl>
+      <div><dt>明代城垣</dt><dd>现存墙段长 251m，墙身高 13.4m，顶面宽 6.1m；场景以 64m 宽中央城台加两侧 93.5m 城墙组成 251m 连续墙段。</dd></div>
+      <div><dt>主阁</dt><dd>三层重檐，通高 14.6m；第3版按实景照片把一层前墙内收成深廊，面阔 15.6m、进深 9.4m，下檐宽 22.4m；顶檐为带山花与前抱厦的歇山造型。</dd></div>
+      <div><dt>石台基</dt><dd>主阁与两翼落在 1.6m 高石台基上；主台基 24.4m×16.4m，正面 8 级台阶，四周设石栏杆与一对石狮；城台顶另设三跑 24 级大台阶。</dd></div>
+      <div><dt>两翼</dt><dd>东西各一座两层副阁：下层白墙、上层木构，顶覆带山花的歇山灰/褐瓦顶；主副阁之间以两层连廊相接；全场景合计 46 根圆柱、28 个檐角铜铃。</dd></div>
+      <div><dt>檐角与脊饰</dt><dd>主阁三层檐角与两翼副阁、连廊均做起翘；顶檐正脊设 10 条吻龙走兽，檐角悬铜铃，檐下四面设简化斗拱。</dd></div>
+      <div><dt>说明</dt><dd>城垣高度、顶宽、主阁通高、层数、柱数、走兽数量来自公开资料；面阔、进深、台基与屋面举折为结合实景照片透视比例与总建筑面积推定的建模比例，并非测绘图纸。</dd></div>
+      <div><dt>第3版</dt><dd>按 11 月实景照片校正结构：新增石台基、山花、前抱厦、灰瓦侧殿、院墙、花坛、石凳、灯杆与香樟/松/银杏/红枫；屋面檐口改为随翼角起伏的金色曲线瓦当。</dd></div>
+    </dl>
+    <p class="info-source">资料依据：长沙市政府门户网站《城留一角看江山——长沙天心阁古城墙与天心阁》、天心阁公开词条，以及用户提供的 2026-11-21 天心阁实景照片。</p>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="app.js"></script>
+  <script src="env.js"></script>
+  <script src="arch.js"></script>
+  <script src="pavilion.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
